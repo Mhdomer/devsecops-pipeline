@@ -1,7 +1,7 @@
 # Multi-stage build — keeps the final image lean
 # Base image pinned by digest so every build (and every Trivy scan) sees the same layers.
 # Dependabot (.github/dependabot.yml) opens a PR when the digest moves.
-FROM python:3.11-slim-trixie@sha256:e41613d42d4891e4930f79523f93f81bbc7632584ec65e36ab055f41a800b41e AS builder
+FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 AS builder
 
 WORKDIR /build
 COPY app/requirements.txt .
@@ -10,7 +10,7 @@ COPY app/requirements.txt .
 RUN pip install --no-cache-dir --require-hashes --only-binary :all: --prefix=/install -r requirements.txt
 
 # --- final stage ---
-FROM python:3.11-slim-trixie@sha256:e41613d42d4891e4930f79523f93f81bbc7632584ec65e36ab055f41a800b41e
+FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 # Apply Debian security fixes released after the base image was built, then remove
 # pip/setuptools/wheel: the app never installs anything at runtime, and their
